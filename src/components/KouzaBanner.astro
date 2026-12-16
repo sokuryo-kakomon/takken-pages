@@ -1,0 +1,34 @@
+---
+// 講座の広告（A8.net・画像）：伊藤塾・素材ID 111・アガルート・素材ID 023。A8 のコードは書き換えずにそのまま出す。
+// 置くのはトップ（1画面目のすぐ下）と /books/ だけ。問題ページ・模擬試験の結果画面には置かない。1ページ広告2つまで。
+// only でどれか1つだけを出せる（宅建のトップは伊藤塾を TopPromo で出しているので、アガルートだけ）。
+interface Props { only?: number }
+const { only } = Astro.props;
+const all = [
+  { label: '伊藤塾 宅建士合格講座', html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+XXQ9E+2GHA+6M4J5" rel="nofollow">
+<img border="0" width="350" height="240" alt="" src="https://www29.a8.net/svt/bgt?aid=261112170057&wid=001&eno=01&mid=s00000011467001111000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGJFU+XXQ9E+2GHA+6M4J5" alt="">` },
+  { label: 'アガルート 宅建士講座', html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIHVH+7SF6PE+44M0+639IP" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261203453471&wid=001&eno=01&mid=s00000019260001023000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIHVH+7SF6PE+44M0+639IP" alt="">` },
+];
+const ads = only === undefined ? all : [all[only]];
+---
+<div class="kb-row">
+  {ads.map((a) => (
+    <div class="card kb-card">
+      <p class="kb-lab"><span class="kb-chip">PR（広告）</span>講座で学ぶなら</p>
+      <div class="kb-ad" role="group" aria-label={'広告：' + a.label}><Fragment set:html={a.html} /></div>
+    </div>
+  ))}
+</div>
+<style>
+.kb-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:16px}
+.kb-card{padding:14px 16px 16px;display:flex;flex-direction:column;border:1px solid #e3d9c4}
+.kb-lab{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#6b5d4f}
+.kb-chip{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#efe7d3;color:#6b5d4f;border:1px solid #e3d9c4}
+.kb-ad{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
+.kb-ad :global(a){display:block;line-height:0}
+.kb-ad :global(a img){max-width:100%;height:auto}
+.kb-ad :global(img[width="1"]){position:absolute;left:0;bottom:0}
+</style>
