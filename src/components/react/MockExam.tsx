@@ -1,3 +1,4 @@
+import NextStep from './NextStep';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import siteJson from '../../data/site.json';
@@ -226,6 +227,8 @@ export default function MockExam() {
     const passTotal = total.max > 0 && total.pts / total.max >= CONF.totalRatio;
     const passParts = parts.every((p) => p.pts / p.max >= p.ratio);
     const byCat = S.categories.map((c) => ({ c, ...sum(rows.filter((r) => r.q?.categorySlug === c.slug)) })).filter((r) => r.max > 0);
+    const wk = full && pending === 0 ? byCat.filter((r) => r.max > 0).sort((a, b) => a.pts / a.max - b.pts / b.max)[0] : undefined;
+    const weak = wk && wk.pts < wk.max ? { slug: wk.c.slug, name: wk.c.name, got: wk.pts, of: wk.max } : undefined;
     const kij = rows.filter((r) => r.q && kindOf(r.q) === 'kijutsu');
     return (
       <div className="space-y-5">
@@ -256,6 +259,7 @@ export default function MockExam() {
             <a className="btn btn-ghost" href="/progress/">成績表を見る</a>
           </div>
         </div>
+        {full && pending === 0 && <NextStep weak={weak} passed={passTotal && passParts} />}
         {kij.length > 0 && (
           <div className="card p-5 space-y-5">
             <h2 className="text-lg">記述式の自己採点</h2>
